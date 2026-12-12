@@ -403,6 +403,12 @@ body.theme-luka .project-card {
   line-height: 1.7;
 }
 
+body.theme-luka .pub-note {
+  margin: 0 0 12px;
+  color: var(--luka-secondary);
+  font-size: 13px;
+}
+
 body.theme-luka .publications ol.bibliography {
   list-style: none;
   padding: 0;
