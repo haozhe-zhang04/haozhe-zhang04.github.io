@@ -476,6 +476,29 @@ body.theme-luka .pub-content .links a {
   font-weight: 500;
 }
 
+body.theme-luka .section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.theme-luka .pub-toggle {
+  flex-shrink: 0;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--luka-accent);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body.theme-luka .pub-toggle:hover {
+  text-decoration: underline;
+}
+
 body.theme-luka .awards-grid {
   display: flex;
   flex-direction: column;

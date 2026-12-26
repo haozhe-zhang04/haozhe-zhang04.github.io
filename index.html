@@ -40,7 +40,7 @@
   <script src="https://kit.fontawesome.com/a860a211d3.js" crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="assets/css/font_sans_serif.css">
-  <link rel="stylesheet" href="assets/css/theme-luka.css?v=20261212-2">
+  <link rel="stylesheet" href="assets/css/theme-luka.css?v=20261226-2">
 </head>
 <body class="theme-luka">
   <nav class="top-nav">
@@ -140,13 +140,16 @@
       </div>
 
  <div class="section" id="publications">
-  <h2 class="section-title">Publications</h2>
+  <div class="section-header">
+    <h2 class="section-title">Selected Publications</h2>
+    <button type="button" class="pub-toggle" id="pubToggle" aria-expanded="false" aria-controls="pub-list">See All</button>
+  </div>
 
   <div class="section-body">
     <p class="pub-note"><sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup> Corresponding author</p>
 
     <div class="publications">
-      <ol class="bibliography">
+      <ol class="bibliography" id="pub-list">
 
 <!-- Versal -->
 <li>
@@ -327,7 +330,7 @@
 </li>
 
        <!-- 第二篇论文 -->
-<li>
+<li class="pub-more" hidden>
   <div class="pub-row">
     <a
       class="pub-media"
@@ -507,6 +510,18 @@
       themeToggle.addEventListener('click', function() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         setTheme(!isDark);
+      });
+
+      const pubToggle = document.getElementById('pubToggle');
+      const morePubs = document.querySelectorAll('.pub-more');
+
+      pubToggle.addEventListener('click', function() {
+        const expand = pubToggle.getAttribute('aria-expanded') !== 'true';
+        morePubs.forEach(function(el) {
+          el.hidden = !expand;
+        });
+        pubToggle.setAttribute('aria-expanded', String(expand));
+        pubToggle.textContent = expand ? 'Show Less' : 'See All';
       });
 
       if ('IntersectionObserver' in window) {
